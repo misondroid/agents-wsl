@@ -1,0 +1,4 @@
+#
+LABEL=/     /           auto    defaults,noatime  1   1
+# 作業用共有ボリューム
+LABEL=work     /mnt/work           auto    defaults,noatime  1   1

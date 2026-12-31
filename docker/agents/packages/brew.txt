@@ -1,0 +1,5 @@
+cursor-cli
+codex
+claude-code
+antigravity-cli
+

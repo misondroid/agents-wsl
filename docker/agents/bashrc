@@ -1,0 +1,28 @@
+umask 022
+# gitブランチ表示なしのプロンプト
+#PS1='\[\e[0m\][\[\e[0;32m\]\u\[\e[0m\]@\[\e[0m\]\H \[\e[0;38;5;33m\]\W\[\e[0m\]]$ '
+# gitブランチ表示ありのプロンプト
+PS1='\[\e[0m\][\[\e[93m\]\u\[\e[0m\]@\[\e[92m\]\h\[\e[0m\] \[\e[38;5;111m\]\W\[\e[0m\]]\[\e[96m\]$(parse_git_branch)\[\e[00m\]$ \[\e[0m\]'
+# You may uncomment the following lines if you want `ls' to be colorized:
+export SHELL=/bin/bash
+LS_OPTIONS='--color=auto'
+eval "$(dircolors)"
+
+
+eval "$(direnv hook bash)"
+PYENV_ROOT="$HOME/.pyenv"
+BREW_PREFIX="/home/linuxbrew/.linuxbrew"
+command -v pyenv >/dev/null || export PATH="${PYENV_ROOT}/bin:${BREW_PREFIX}/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(${BREW_PREFIX}/bin/brew shellenv)"
+
+# User specific aliases and functions
+if [ -d ~/.bashrc.d ]; then
+        for rc in ~/.bashrc.d/*; do
+                if [ -f "$rc" ]; then
+                        . "$rc"
+                fi
+        done
+fi
+export PATH="$HOME/bin:$PATH"
+unset rc

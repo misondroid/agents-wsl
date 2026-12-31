@@ -1,0 +1,16 @@
+services:
+  agents:
+    container_name: agents
+    build:
+      context: ./docker/agents
+      dockerfile: Dockerfile
+      args:
+        - USER_NAME=${USER_NAME:-agents}
+        - USER_ID=${USER_ID:-1000}
+        - GROUP_ID=${GROUP_ID:-1000}
+        - GROUP_NAME=${GROUP_NAME:-agents}
+        - NODE_VERSION=${NODE_VERSION:-24}
+        - PYTHON_VERSION=${PYTHON_VERSION:-3.15.0}
+        - LANG=${LANG:-en_US.UTF-8}
+        - SHARED_VOLUME=${SHARED_VOLUME:-/mnt/work}
+    env_file: .env

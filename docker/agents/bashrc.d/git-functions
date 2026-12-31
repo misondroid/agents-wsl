@@ -1,0 +1,8 @@
+function parse_git_dirty {
+  local status=$(git status 2> /dev/null | tail -n1)
+  [[ ! ($status =~ "nothing to commit" && $status =~ "clean") ]] && echo "*"
+}
+function parse_git_branch {
+  git branch --no-color 2> /dev/null | sed -e '/^[^*]/d' -e "s/* \(.*\)/[\1$(parse_git_dirty)]/"
+}
+
