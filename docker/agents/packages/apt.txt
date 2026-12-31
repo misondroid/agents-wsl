@@ -20,3 +20,4 @@ libsqlite3-dev
 tk-dev
 locales
 xfsprogs
+nano
