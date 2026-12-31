@@ -3,11 +3,11 @@
 
 ## aptで入れるもの
 
-<details>
+<details open>
 
 <summary>公式リポジトリから</summary>
-[Dockerが使うパッケージ一覧](./apt.txt)
 
+[Dockerが使うパッケージ一覧](./apt.txt)
 - sudo
 - direnv
 - build-essential
@@ -61,4 +61,4 @@ AIエージェントとかnpm番だとややこしくなりそうなものはHom
 </details>
 
 ## pyenvで入れるもの
-パッケージ管理をuvでやったりpoetryでやったりそれぞれにお好みやプロジェクトの都合が各々あると思うので、pyenvを入れ「てDebian公式のPython3より新しいものを使いたい」というニーズにお応えできるところまででとっめています。
+パッケージ管理をuvでやったりpoetryでやったりそれぞれにお好みやプロジェクトの都合が各々あると思うので、「pyenvを入れてDebian公式のPython3より新しいものを使いたい」というニーズにお応えできるところまででとっめています。
